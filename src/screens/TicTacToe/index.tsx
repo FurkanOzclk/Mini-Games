@@ -341,11 +341,6 @@ const TicTacToe = () => {
     }
   };
 
-  const makeComputerMove = () => {
-    // This function is now handled by the useEffect
-    console.log("Computer's move is now handled by useEffect");
-  };
-
   const checkWinner = (board: Player[][]) => {
     for (const combination of winningCombinations) {
       const [[r1, c1], [r2, c2], [r3, c3]] = combination;

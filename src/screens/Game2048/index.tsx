@@ -82,12 +82,10 @@ const Game2048 = () => {
     };
   }, []);
 
-  // Save game state when component unmounts or when score/best score changes
   useEffect(() => {
     saveGame();
   }, [gameState.score, gameState.bestScore]);
   
-  // Basitleştirilmiş kaydırma işlemi
   const handleTouch = {
     onTouchStart: (e: GestureResponderEvent) => {
       setStartX(e.nativeEvent.pageX);
@@ -102,10 +100,10 @@ const Game2048 = () => {
       const dx = endX - startX;
       const dy = endY - startY;
       
-      // En az SWIPE_THRESHOLD kadar hareket olmalı
+      // Ignore moves shorter than SWIPE_THRESHOLD
       if (Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) return;
       
-      // Hangisi daha büyük: yatay hareket mi dikey hareket mi?
+      // Pick the dominant axis
       if (Math.abs(dx) > Math.abs(dy)) {
         // Yatay hareket
         if (dx > 0) {
@@ -130,9 +128,9 @@ const Game2048 = () => {
       if (savedGame) {
         const parsedState = JSON.parse(savedGame);
         
-        // Eğer yüklenen board boşsa (ilk kurulumdan sonra durum olabilir)
+        // The saved board can be empty right after the first install
         if (parsedState.board.every((row: number[]) => row.every((cell: number) => cell === 0))) {
-          // Yeni bir oyun başlat
+          // Start a new game
           initializeBoard();
         } else {
           setGameState(parsedState);
@@ -174,7 +172,6 @@ const Game2048 = () => {
     }));
   };
 
-  // Add a random tile (2 or 4) to an empty cell
   const addRandomTile = (board: number[][]) => {
     const emptyCells: [number, number][] = [];
     
